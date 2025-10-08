@@ -1,0 +1,33 @@
+@use '@angular/material' as mat;
+
+/* PrimeNG / PrimeIcons / PrimeFlex */
+@import 'primeicons/primeicons.css';
+@import 'primeng/themes/lara-light-blue.css';
+@import 'primeng/primeng.css';
+@import 'primeflex/primeflex.css';
+
+/* Angular Material theme */
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+/* Global styles */
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+html, body {
+  height: 100%;
+}

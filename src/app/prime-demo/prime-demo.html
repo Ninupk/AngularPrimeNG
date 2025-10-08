@@ -1,0 +1,49 @@
+<div class="p-4">
+  <h2>PrimeNG Demo Table</h2>
+
+  <p-table
+    [value]="customers"
+    [paginator]="true"
+    [rows]="5"
+    selectionMode="single"
+    [(selection)]="selectedCustomer"
+    (onRowSelect)="showDialog()"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>City</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-customer>
+      <tr [pSelectableRow]="customer">
+        <td>{{ customer.name }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.city }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog
+    header="Customer Details"
+    [(visible)]="visible"
+    [modal]="true"
+    [style]="{ width: '350px' }"
+  >
+    <div class="flex flex-column gap-3">
+      <label>Name:</label>
+      <input type="text" pInputText [(ngModel)]="selectedCustomer.name" />
+
+      <label>Email:</label>
+      <input type="text" pInputText [(ngModel)]="selectedCustomer.email" />
+
+      <label>City:</label>
+      <input type="text" pInputText [(ngModel)]="selectedCustomer.city" />
+    </div>
+
+    <p-footer>
+      <button pButton label="Save" icon="pi pi-check" (click)="save()"></button>
+    </p-footer>
+  </p-dialog>
+</div>
